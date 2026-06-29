@@ -1,0 +1,15 @@
+{
+  "originHash" : "dcd7e6d6df1db76216b5a1625cbc8f46f21e7388258e872aad06c5335fbcd97f",
+  "pins" : [
+    {
+      "identity" : "mathjaxswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/colinc86/MathJaxSwift",
+      "state" : {
+        "branch" : "main",
+        "revision" : "00e9c3df6b1c82031c7fe3785028f3d21c0d73ba"
+      }
+    }
+  ],
+  "version" : 3
+}
