@@ -27,8 +27,8 @@ struct ContentView: View {
     }
 
     private var copyButton: some View {
-        Button("Copy MathJax",action: controller.copyMathJax)
-        .disabled(!controller.isFormulaSet)
+        Button("Copy MathJax", action: controller.copyMathJax)
+            .disabled(!controller.isFormulaSet)
     }
 
     var body: some View {
@@ -38,7 +38,7 @@ struct ContentView: View {
                 Spacer()
                 codeToggle
             }
-            FormulaView(width: 600)
+            FormulaView().frame(width: 250)
             HStack {
                 Spacer()
                 copyButton
