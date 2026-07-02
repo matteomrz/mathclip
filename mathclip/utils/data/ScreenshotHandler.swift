@@ -6,9 +6,11 @@
 //
 
 import AppKit
-import Foundation
 
-struct ScreenshotHandler {
+class ScreenshotHandler {
+    public static let shared = ScreenshotHandler()
+
+    private init() {}
 
     func takeScreenshot() throws -> Data? {
         let process = self.getProcess()

@@ -7,30 +7,44 @@
 
 import SwiftUI
 
-private let screenshotHandler = ScreenshotHandler()
-private let openAIModel = OpenAIModel()
-
 struct ContentView: View {
+    @Environment(MathController.self) private var controller: MathController
 
-    @State private var formula: String?
+    private var newClipButton: some View {
+        Button {
+            Task { try await controller.makeClip() }
+        } label: {
+            Image(systemName: "plus")
+        }
+    }
+
+    private var codeToggle: CodeToggle {
+        @Bindable var controller = controller
+        return CodeToggle(
+            showCode: $controller.showCode,
+            enabled: controller.isFormulaSet
+        )
+    }
+
+    private var copyButton: some View {
+        Button("Copy MathJax",action: controller.copyMathJax)
+        .disabled(!controller.isFormulaSet)
+    }
 
     var body: some View {
-        VStack {
-            Button("New Clip", systemImage: "hammer") {
-                Task {
-                    let data = try screenshotHandler.takeScreenshot()
-                    guard data != nil else { return }
-                    formula = await openAIModel.convert(data!)
-                }
+        return VStack {
+            HStack {
+                newClipButton
+                Spacer()
+                codeToggle
             }
-            MathJaxFormulaView(formula: $formula, width: 200)
-            if formula != nil {
-                Button("Copy MathJax", systemImage: "hammer") {
-                    NSPasteboard.general.setString(formula!, forType: .string)
-                }
+            FormulaView(width: 600)
+            HStack {
+                Spacer()
+                copyButton
             }
         }
-        .padding()
+        .padding(10)
     }
 }
 

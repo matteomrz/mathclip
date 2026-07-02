@@ -12,6 +12,8 @@ struct MathclipApp: App {
     var body: some Scene {
         MenuBarExtra("mathclip", systemImage: "hammer") {
             ContentView()
+                .environment(MathController.shared)
         }
+        .menuBarExtraStyle(.window)
     }
 }

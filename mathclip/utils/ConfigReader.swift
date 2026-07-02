@@ -11,7 +11,7 @@ final class ConfigReader {
     private let env = ProcessInfo.processInfo.environment
     private let bundle = Bundle.main
 
-    static let shared = ConfigReader()
+    public static let shared = ConfigReader()
     private let lock = NSLock()
 
     private init() {}
